@@ -1,5 +1,8 @@
 
 import unittest
+import sys
+import os
+sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
 from robot_env import RobotMap, RobotInterpreter
 
 class TestRobotEnvironment(unittest.TestCase):
@@ -18,6 +21,16 @@ class TestRobotEnvironment(unittest.TestCase):
         self.assertTrue(rmap.walls_v[0][1]) # Right wall
         self.assertTrue(rmap.walls_h[0][0]) # Top wall
         self.assertTrue(rmap.walls_h[1][0]) # Bottom wall
+
+    def tearDown(self):
+        import os
+        files = [
+            'test_map.txt', 'test_map_move.txt', 'test_map_crash.txt', 'test_map_loop.txt',
+            'test_prog_move.rob', 'test_prog_crash.rob', 'test_prog_loop.rob'
+        ]
+        for f in files:
+            if os.path.exists(f):
+                os.remove(f)
 
     def test_interpreter_move(self):
         # Map: 2x1, R at (0,0), open to right
