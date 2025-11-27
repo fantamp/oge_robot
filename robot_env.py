@@ -264,6 +264,13 @@ class RobotUI:
         self.code_win = curses.newwin(self.height - 2, self.code_win_width, 0, 0)
         self.map_win = curses.newwin(self.height - 2, self.width - self.code_win_width, 0, self.code_win_width)
         self.status_win = curses.newwin(2, self.width, self.height - 2, 0)
+        self.status_win.keypad(True) # Enable special keys for status window
+
+    def get_input(self):
+        return self.status_win.getch()
+
+    def set_nodelay(self, flag):
+        self.status_win.nodelay(flag)
 
     def setup_colors(self):
         curses.start_color()
@@ -389,17 +396,17 @@ def main(stdscr):
             time.sleep(0.2)
             interpreter.step()
             # Check for key press to stop auto run (non-blocking)
-            stdscr.nodelay(True)
-            key = stdscr.getch()
+            ui.set_nodelay(True)
+            key = ui.get_input()
             if key != -1:
                 if key == ord('q'):
                     break
                 elif key == ord('s'): # Stop
                     auto_run = False
-            stdscr.nodelay(False)
+            ui.set_nodelay(False)
             continue
 
-        key = stdscr.getch()
+        key = ui.get_input()
         
         if key == ord('q'):
             break
